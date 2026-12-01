@@ -1,5 +1,8 @@
 # ReelGenAI
 ![CI](https://github.com/neelesh4532/ReelGenAi/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/neelesh4532/ReelGenAi/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/github/license/neelesh4532/ReelGenAi)
+![Node](https://img.shields.io/badge/node-%3E%3D24-brightgreen)
 
 AI-powered short-video generator: turns a topic into a scripted, voiced, captioned reel and publishes it to Instagram.
 
@@ -34,6 +37,13 @@ Node.js, Express, MongoDB (Mongoose), zod, JWT, bcrypt, pino, Gemini API, FFmpeg
 2. `npm install`
 3. Copy `.env.example` to `.env` and fill in the values
 4. `npm run dev`
+
+## Run with Docker
+1. Copy `server/.env.example` to `server/.env` and fill in the values
+2. `docker compose up -d --build`
+3. Open http://localhost:8080 (API on http://localhost:5000)
+
+Local development without Docker: start Redis (`docker compose up -d redis`), then `npm run dev` and `npm run worker` in `server/`, and `npm run dev` in `client/`.
 
 ## Environment variables
 | Variable | Description |

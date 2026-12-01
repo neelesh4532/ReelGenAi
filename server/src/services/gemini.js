@@ -10,7 +10,7 @@ export async function generateText(prompt, { json = false } = {}) {
   let lastError;
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    let retryable = false;
+    let retryable;
 
     try {
       const res = await fetch(`${BASE}/${model}:generateContent`, {
