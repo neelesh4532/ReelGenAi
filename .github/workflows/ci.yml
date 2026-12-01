@@ -22,6 +22,7 @@ jobs:
           cache: npm
           cache-dependency-path: server/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm test
 
   client:
@@ -37,4 +38,13 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create an empty env file (compose expects the file to exist; no secrets are used in CI)
+        run: touch server/.env
+      - run: docker compose build

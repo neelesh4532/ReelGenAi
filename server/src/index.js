@@ -49,6 +49,7 @@ app.use(notFound);
 app.use(errorHandler);
 
 async function start() {
+  assertEncryptionKey();
   await connectDB();
   app.listen(PORT, () => logger.info(`Server running on port ${PORT}`));
 }
