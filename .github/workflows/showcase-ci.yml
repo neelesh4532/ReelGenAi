@@ -1,0 +1,19 @@
+name: Showcase CI
+on:
+  push:
+    branches: [main]
+    paths: ['showcase/**','showcase-tests/**','.github/workflows/showcase-ci.yml']
+  pull_request:
+    paths: ['showcase/**','showcase-tests/**','.github/workflows/showcase-ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check showcase/app.mjs
+      - run: node --test showcase-tests/storyboard.test.mjs
