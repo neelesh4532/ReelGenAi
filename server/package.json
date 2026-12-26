@@ -8,7 +8,8 @@
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
     "worker": "node src/worker.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "samples": "node scripts/make-sample-assets.js"
   },
   "keywords": [],
   "author": "",
